@@ -11,7 +11,7 @@ const KY = 111320, KX = 111320 * Math.cos(LAT0 * Math.PI / 180);
 const proj = (lat, lng) => [(lng - LNG0) * KX, -(lat - LAT0) * KY];
 
 /* ---------- Fond de carte (approximatif, décoratif) ---------- */
-const TAMISE = [[-0.1730,51.4807],[-0.1665,51.4823],[-0.1497,51.4846],[-0.1380,51.4855],[-0.1270,51.4881],[-0.1236,51.4945],
+const TAMISE = [[-0.3080,51.4700],[-0.3020,51.4800],[-0.2880,51.4875],[-0.2700,51.4730],[-0.2530,51.4720],[-0.2300,51.4880],[-0.2135,51.4668],[-0.1885,51.4655],[-0.1730,51.4807],[-0.1665,51.4823],[-0.1497,51.4846],[-0.1380,51.4855],[-0.1270,51.4881],[-0.1236,51.4945],
   [-0.1219,51.5008],[-0.1205,51.5060],[-0.1170,51.5087],[-0.1100,51.5097],[-0.1043,51.5098],[-0.0985,51.5095],[-0.0945,51.5084],
   [-0.0877,51.5079],[-0.0800,51.5068],[-0.0754,51.5055],[-0.0680,51.5035],[-0.0560,51.5010],[-0.0460,51.5040],[-0.0380,51.5080],
   [-0.0300,51.5075],[-0.0270,51.4990],[-0.0230,51.4900],[-0.0130,51.4845],[-0.0020,51.4860],[0.0040,51.4950],[0.0050,51.5040],[0.0150,51.5080]]
@@ -19,7 +19,7 @@ const TAMISE = [[-0.1730,51.4807],[-0.1665,51.4823],[-0.1497,51.4846],[-0.1380,5
 const PONTS = [[-0.1497,51.4846],[-0.1270,51.4881],[-0.1236,51.4945],[-0.1219,51.5008],[-0.1170,51.5087],[-0.1043,51.5098],
   [-0.0985,51.5095],[-0.0945,51.5084],[-0.0877,51.5079],[-0.0754,51.5055]].map(([lng, lat]) => proj(lat, lng));
 const PARCS = [[51.5073,-0.1657,700,420],[51.5067,-0.1795,420,450],[51.5300,-0.1550,650,600],[51.5045,-0.1430,250,230],
-  [51.5025,-0.1340,380,140],[51.4790,-0.1570,450,300],[51.4769,-0.0005,450,380]];
+  [51.5025,-0.1340,380,140],[51.4790,-0.1570,450,300],[51.4769,-0.0005,450,380],[51.4787,-0.2956,600,750]];
 const RUES = [
   [[51.5152,-0.1586],[51.5158,-0.1450],[51.5163,-0.1310]], [[51.5110,-0.1230],[51.5122,-0.1180],[51.5130,-0.1140],[51.5140,-0.1060],[51.5142,-0.0990],[51.5140,-0.0930]],
   [[51.5040,-0.1265],[51.5075,-0.1270]], [[51.5100,-0.1340],[51.5135,-0.1395],[51.5170,-0.1420]], [[51.5100,-0.1340],[51.5072,-0.1430],[51.5045,-0.1520]],
@@ -30,7 +30,7 @@ const RUES = [
 ].map(r => r.map(([lat, lng]) => proj(lat, lng)));
 const QUARTIERS = [['Westminster',51.4975,-0.1350],['Soho',51.5136,-0.1365],['Covent Garden',51.5117,-0.1240],['The City',51.5165,-0.0920],
   ['Southwark',51.5005,-0.0960],['South Bank',51.5040,-0.1130],['Shoreditch',51.5260,-0.0780],['Camden',51.5390,-0.1426],['Kensington',51.4990,-0.1940],
-  ['Mayfair',51.5100,-0.1480],['Notting Hill',51.5110,-0.2000],['Greenwich',51.4800,-0.0100],['Canary Wharf',51.5050,-0.0200],['Bloomsbury',51.5220,-0.1260]];
+  ['Mayfair',51.5100,-0.1480],['Notting Hill',51.5110,-0.2000],['Greenwich',51.4800,-0.0100],['Canary Wharf',51.5050,-0.0200],['Bloomsbury',51.5220,-0.1260],['Kew',51.4870,-0.2960],['Hammersmith',51.4930,-0.2240]];
 const REPERES = [['London Eye',51.5033,-0.1196,'roue'],['Big Ben',51.5007,-0.1246,'tour'],['Buckingham',51.5014,-0.1419,'palais'],
   ['Tour de Londres',51.5081,-0.0759,'chateau'],['The Shard',51.5045,-0.0865,'shard']];
 const DESSINS = {
@@ -67,9 +67,9 @@ const gT = el('g', { id: 'fond-tresor' }, svg), gM = el('g', { id: 'fond-metro' 
 (function fondTresor() {
   // petites rues : une trame légèrement ondulée
   const trame = el('g', { stroke: 'var(--t-rue2)', fill: 'none', 'data-sw': 1.6 }, gT);
-  for (let v = -9000; v <= 9000; v += 380) {
+  for (let v = -16000; v <= 12000; v += 380) {
     const h = [], w = [];
-    for (let u = -7000; u <= 7000; u += 250) {
+    for (let u = -8000; u <= 8000; u += 250) {
       h.push([u, v + Math.sin(u / 900 + v) * 70]);
       w.push([v * 1.3 + Math.sin(u / 800 + v * 2) * 70, u]);
     }
@@ -111,9 +111,9 @@ const gT = el('g', { id: 'fond-tresor' }, svg), gM = el('g', { id: 'fond-metro' 
 
 (function fondMetro() {
   const grille = el('g', { stroke: 'var(--m-grille)', 'data-sw': 2 }, gM);
-  for (let v = -12000; v <= 12000; v += 1000) {
+  for (let v = -18000; v <= 14000; v += 1000) {
     el('line', { x1: v, y1: -12000, x2: v, y2: 12000 }, grille);
-    el('line', { x1: -12000, y1: v, x2: 12000, y2: v }, grille);
+    el('line', { x1: -18000, y1: v, x2: 14000, y2: v }, grille);
   }
   PARCS.forEach(([lat, lng, rx, ry]) => { const [x, y] = proj(lat, lng); el('rect', { x: x - rx, y: y - ry, width: rx * 2, height: ry * 2, rx: Math.min(rx, ry) * 0.4, fill: 'var(--m-parc)' }, gM); });
   el('path', { d: ligne(octoChemin(TAMISE)), fill: 'none', stroke: 'var(--m-eau)', 'stroke-linejoin': 'round', 'data-sw': 24 }, gM);
@@ -160,28 +160,33 @@ $('vue-metro').onclick = () => choisirVue('metro');
 function dessinerRoute() {
   gR.innerHTML = ''; calque.innerHTML = '';
   const P = positions(), L = lieux();
-  if (P.length > 1) {
-    if (st.vue === 'tresor') el('path', { d: ligne(P), fill: 'none', stroke: 'var(--t-chemin)', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'data-sw': 3, 'data-da': '2 9' }, gR);
-    else el('path', { d: ligne(octoChemin(P)), fill: 'none', stroke: V.jours[st.jour].couleur || '#FF9F1C', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'data-sw': 9 }, gR);
-  }
+  const n = L.findIndex(l => l.optionnel), fin = n < 0 ? P.length : n;
+  const trace = (pts, opt) => {
+    if (pts.length < 2) return;
+    const a = { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: opt ? 0.55 : 1 };
+    if (st.vue === 'tresor') el('path', { ...a, d: ligne(pts), stroke: 'var(--t-chemin)', 'data-sw': 3, 'data-da': opt ? '1 7' : '2 9' }, gR);
+    else el('path', { ...a, d: ligne(octoChemin(pts)), stroke: V.jours[st.jour].couleur || '#FF9F1C', 'data-sw': opt ? 5 : 9 }, gR);
+  };
+  trace(P.slice(0, fin)); trace(P.slice(Math.max(0, fin - 1)), true);
   L.forEach((l, i) => {
     if (i && l.trajet) {
       const t = document.createElement('div'); t.className = 'trajet';
-      const pied = /pied/i.test(l.trajet);
+      const pied = !/métro|metro|bus|train|taxi/i.test(l.trajet);
       t.innerHTML = (pied
         ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-7 3 3v5M8 12l3-4 3 2 3 1"/></svg>'
         : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M5 11h14"/></svg>')
-        + esc(l.trajet.replace(/\s*à pied/i, ''));
+        + esc((l.trajet.match(/\d+\s*(min|h)/) || [l.trajet])[0]);
       t.dataset.i = i; calque.appendChild(t);
     }
   });
   L.forEach((l, i) => {
     const c = document.createElement('button'); c.className = 'lieu'; c.dataset.i = i;
-    c.innerHTML = `<small>${i + 1} · ${esc(l.heure)}</small><b>${esc(l.nom)}</b><span>${esc(l.accroche)}</span>`;
+    if (l.optionnel) c.classList.add('opt');
+    c.innerHTML = `<i>${i + 1}</i><small>${i + 1} · ${esc(l.heure)}${l.optionnel ? ' · optionnel' : ''}</small><b>${esc(l.nom)}</b><span>${esc(l.accroche)}</span>`;
     c.onclick = () => ouvrir(i); calque.appendChild(c);
   });
   L.forEach((l, i) => {
-    const p = document.createElement('button'); p.className = 'pt'; p.dataset.i = i; p.textContent = i + 1;
+    const p = document.createElement('button'); p.className = 'pt' + (l.optionnel ? ' opt' : ''); p.dataset.i = i; p.textContent = i + 1;
     p.setAttribute('aria-label', `${l.nom}, étape ${i + 1}`); p.onclick = () => ouvrir(i); calque.appendChild(p);
   });
 }
@@ -189,11 +194,11 @@ function dessinerRoute() {
 /* ---------- Cadrage ---------- */
 function mesurer() { st.W = carte.clientWidth || 1; st.H = carte.clientHeight || 1; }
 function cadrage() {
-  let P = positions();
+  let P = positions().filter((_, i) => !lieux()[i].optionnel);
   if (!P.length) P = [proj(51.5007, -0.1246), proj(51.5081, -0.0759)];
   const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const haut = 120, bas = 160, cote = 95;
+  const dense = P.length > 5, haut = dense ? 90 : 120, bas = dense ? 130 : 160, cote = dense ? 45 : 95;
   let s = Math.min((st.W - 2 * cote) / Math.max(x1 - x0, 1), (st.H - haut - bas) / Math.max(y1 - y0, 1));
   s = Math.min(s, st.W / 1300);
   const w = st.W / s, h = st.H / s;
@@ -234,7 +239,12 @@ function rendre() {
   const reperes = P.map(([x, y]) => [x - 16, y - 16, x + 16, y + 16]);
   const zone = [8, 8, W - 8, H - 96];
   const chevauche = (r, q) => Math.max(0, Math.min(r[2], q[2]) - Math.max(r[0], q[0])) * Math.max(0, Math.min(r[3], q[3]) - Math.max(r[1], q[1]));
-  const cartes = [...calque.querySelectorAll('.lieu')].map(c => ({ c, i: +c.dataset.i, w: c.offsetWidth || 150, h: c.offsetHeight || 72, r: null }));
+  const dedans = ([x, y]) => x > -30 && x < W + 30 && y > -30 && y < H + 30;
+  const toutes = [...calque.querySelectorAll('.lieu')];
+  toutes.forEach(c => { c.hidden = !dedans(P[c.dataset.i]); });
+  const visibles = toutes.filter(c => !c.hidden);
+  calque.classList.toggle('compact', visibles.length * 150 * 76 > 0.2 * W * H);
+  const cartes = visibles.map(c => ({ c, i: +c.dataset.i, w: c.offsetWidth || 150, h: c.offsetHeight || 72, r: null }));
   const placer = (k, passe) => {
     const { i, w, h } = cartes[k], [x, y] = P[i], choix = [];
     for (const d of [22, 46, 74]) choix.push([x + d, y - h / 2], [x - d - w, y - h / 2], [x - w / 2, y - d - h], [x - w / 2, y + d],
@@ -244,7 +254,7 @@ function rendre() {
       const r = [cx, cy, cx + w, cy + h];
       let sc = reperes.reduce((t, q, m) => t + chevauche(r, m === i ? q : [q[0] - 26, q[1] - 26, q[2] + 26, q[3] + 26]) * 4, 0) + n * 0.5;
       cartes.forEach((o, m) => { if (m !== k && o.r && (passe || m < k)) sc += chevauche(r, o.r) * 6; });
-      sc += (w * h - Math.max(0, Math.min(r[2], zone[2]) - Math.max(r[0], zone[0])) * Math.max(0, Math.min(r[3], zone[3]) - Math.max(r[1], zone[1]))) * 3;
+      sc += (w * h - Math.max(0, Math.min(r[2], zone[2]) - Math.max(r[0], zone[0])) * Math.max(0, Math.min(r[3], zone[3]) - Math.max(r[1], zone[1]))) * 20;
       if (sc < score) { score = sc; best = r; }
     });
     cartes[k].r = best;
@@ -312,9 +322,10 @@ let historique = false;
 function ouvrir(i) {
   const j = V.jours[st.jour], l = j.lieux[i], suivant = j.lieux[i + 1];
   const voc = l.vocabulaire || [], plans = l.plans || [];
+  const cr = (window.CREDITS || {})[l.photo];
   fiche.innerHTML = `
     <button class="retour" id="retour" aria-label="Retour à la carte">${ICONES.retour}</button>
-    <div class="photo">${l.photo ? `<img src="${esc(l.photo)}" alt="${esc(l.nom)}">` : ''}<span>${esc(l.nom)}</span></div>
+    <div class="photo">${l.photo ? `<img src="${esc(l.photo)}" alt="${esc(l.nom)}">` : ''}<span>${esc(l.nom)}</span>${cr ? `<a class="credit" href="${esc(cr.lien)}" target="_blank" rel="noopener">Photo : ${esc(cr.auteur)} · ${esc(cr.licence)}</a>` : ''}</div>
     <div class="corps">
       <div class="entete">
         <span class="meta">${esc(j.long)} · Étape ${i + 1} · ${esc(l.heure)}</span>

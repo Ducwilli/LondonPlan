@@ -1,6 +1,6 @@
 /* Garde le site sur le téléphone pour qu'il marche sans réseau.
    Changer VERSION à chaque mise à jour du site. */
-const VERSION = 'londres-v1';
+const VERSION = 'londres-v3';
 const BASE = ['./', 'index.html', 'style.css', 'app.js', 'data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

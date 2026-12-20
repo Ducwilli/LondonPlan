@@ -85,6 +85,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--violet);outline-off
 .lieu{position:absolute;width:150px;border:0;text-align:left;background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;
   box-shadow:var(--ombre);display:flex;flex-direction:column;gap:2px;transition:left .25s,top .25s}
 .carte.bouge .lieu{transition:none}
+.compact .lieu{width:auto;max-width:170px;padding:7px 10px;border-radius:11px}
+.lieu i{display:none}
+.compact .lieu{flex-direction:row;align-items:center;gap:6px}
+.compact .lieu i{display:flex;flex:none;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#1D1D1F;font:700 11px/1 inherit;font-style:normal;align-items:center;justify-content:center}
+.metro .compact .lieu i{background:var(--ink);color:var(--bg)}
+.compact .lieu small,.compact .lieu span{display:none}
+.compact .lieu b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lieu.opt{opacity:.85;border:1.5px dashed var(--line);box-shadow:none}
+.pt.opt{opacity:.75}
 .lieu small{font-size:12px;color:var(--muted);font-weight:500}
 .lieu b{font-size:14.5px;font-weight:600;line-height:1.25}
 .lieu span{font-size:12px;color:var(--muted);line-height:1.3}
@@ -101,6 +110,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--violet);outline-off
 .fiche.ouverte{transform:none;visibility:visible}
 .photo{position:relative;height:min(42vh,340px);background:light-dark(#FBE9D0,#3A2A12);display:flex;align-items:center;justify-content:center;color:light-dark(#8A6A3E,#D8B98A);font-size:15px;overflow:hidden}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.credit{position:absolute;right:8px;bottom:8px;max-width:80%;font-size:10.5px;line-height:1.3;padding:3px 7px;border-radius:7px;background:rgba(0,0,0,.5);color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .retour{position:fixed;left:max(16px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 14px);z-index:2;width:44px;height:44px;border-radius:50%;border:0;
   background:light-dark(rgba(255,255,255,.92),rgba(28,28,30,.9));color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center}
 .corps{padding:22px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 40px) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:28px;max-width:640px;margin:0 auto}

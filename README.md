@@ -29,7 +29,7 @@ Ouvre-le une fois avec du réseau (wifi de l'hôtel par exemple) : tout est alor
 ## Mettre à jour le contenu
 
 1. Modifie `data.js` (et ajoute les photos dans `photos/`).
-2. Dans `sw.js`, change `londres-v1` en `londres-v2` (puis v3, etc.) à chaque mise à jour.
+2. Dans `sw.js`, augmente le numéro de `londres-v3` (v3, v4, etc.) à chaque mise à jour.
 3. Envoie les fichiers sur GitHub. Le téléphone récupère la nouvelle version la prochaine fois qu'il a du réseau ; elle s'affiche à l'ouverture suivante.
 
 ## Tester sur l'ordinateur
@@ -42,3 +42,7 @@ python3 -m http.server 8000
 ```
 
 puis aller sur http://localhost:8000.
+
+## Crédits photos
+
+Les photos viennent de Wikimedia Commons, sous licences libres (CC BY, CC BY-SA, GFDL, domaine public). L'auteur et la licence de chaque photo sont affichés dans sa fiche et listés dans `data.js` (`window.CREDITS`) : gardez-les si vous partagez le site.
